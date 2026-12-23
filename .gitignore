@@ -56,8 +56,7 @@ node_modules/
 camera_vision/dataset/*
 # Bộ ảnh đánh giá nhận diện (17 MB) dùng cho báo cáo và tools/eval_recognition.py -> đưa lên GitHub
 !camera_vision/dataset/recognition_eval/
-camera_vision/models/*.onnx
-camera_vision/models/*.pt
+# Giữ 4 mô hình AI đã huấn luyện trong camera_vision/models/ để chạy ngay
 camera_vision/config/*.local.json
 
 playwright-report/
