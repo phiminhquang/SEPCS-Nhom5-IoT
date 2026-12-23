@@ -1,0 +1,19 @@
+{
+  "watch": [
+    "server.js",
+    "src/config",
+    "src/controllers",
+    "src/middlewares",
+    "src/models",
+    "src/routes",
+    "src/services",
+    "src/validators",
+    ".env"
+  ],
+  "ext": "js,json,env",
+  "ignore": [
+    "src/views/**",
+    "dist/**",
+    "node_modules/**"
+  ]
+}

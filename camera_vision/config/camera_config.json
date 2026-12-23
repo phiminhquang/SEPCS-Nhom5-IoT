@@ -1,0 +1,29 @@
+{
+    "camera_ip": "192.168.137.225",
+    "active_ip_profile": "Hotspot",
+    "ip_presets": {
+        "Hotspot": "192.168.137.225",
+        "Nhà": "192.168.1.139",
+        "Trường": "10.11.201.120"
+    },
+    "rtsp_port": "554",
+    "verify_code": "",
+    "web_server_url": "",
+    "web_sync_enabled": true,
+    "esp_lan_ip": "",
+    "esp_edge_enabled": true,
+    "stream_type": "main",
+    "source_mode": "rtsp",
+    "enable_osd": 1,
+    "show_cable_wire": false,
+    "show_car_detect": false,
+    "show_charging_port": true,
+    "show_charging_gun": true,
+    "show_ev_chargers": true,
+    "auto_tracking": true,
+    "auto_lock": 1,
+    "pccc_alarm": false,
+    "slots_locked": true,
+    "show_ev_charger_osd": true,
+    "show_barrier_osd": true
+}

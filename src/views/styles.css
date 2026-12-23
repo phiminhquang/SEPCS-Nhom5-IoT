@@ -1,0 +1,433 @@
+@import "./original/styles.css";
+/* Only styles for React/JWT additions. Original ZIP styling is preserved above. */
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.mvc-content {
+  padding-block: 28px;
+  min-width: 0;
+}
+.mvc-footer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-block: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.mvc-footer a {
+  color: var(--muted);
+}
+.mvc-content .panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 20px;
+  margin-block: 16px;
+}
+.mvc-content .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-block: 20px;
+}
+.mvc-content article {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: var(--r-card);
+}
+.mvc-content button:not([class]),
+.mvc-content button.danger {
+  background: var(--nv-green);
+  color: #000;
+  border: 1px solid var(--nv-green);
+  border-radius: var(--r-btn);
+  padding: 9px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 4px;
+}
+.mvc-content button.danger {
+  background: var(--err);
+  border-color: var(--err);
+  color: #000;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.bay-card.is-claimed,
+.bay-card:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  filter: grayscale(0.45);
+  transform: none;
+}
+.bay-card.is-claimed:hover,
+.bay-card:disabled:hover {
+  border-color: var(--border);
+  background-color: var(--bg-card);
+  transform: none;
+}
+.bay-num-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.bay-card.is-ready-confirm {
+  border-color: var(--nv-green);
+  border-top-color: var(--nv-green);
+  box-shadow: 0 0 0 1px rgba(118, 185, 0, 0.45);
+}
+.bay-card.is-misaligned-pick {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
+}
+.bay-card.is-dimmed-other,
+.bay-card.is-dimmed-other:disabled {
+  opacity: 0.16;
+  filter: brightness(0.22) grayscale(1);
+  pointer-events: none;
+  transform: none;
+}
+/* Chon 1 o -> lam mo cac o con lai nhung van bam duoc de chuyen o */
+.bay-card.is-focus-dim,
+.bay-num-btn.is-focus-dim {
+  opacity: 0.38;
+  filter: grayscale(0.85) brightness(0.65);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+.bay-card.is-focus-dim:hover,
+.bay-card.is-focus-dim:focus-visible {
+  opacity: 0.75;
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .charge-bar.is-charging .charge-bar-fill { animation: none; }
+}
+.bay-num-btn.is-dimmed-other {
+  opacity: 0.18;
+  filter: brightness(0.3) grayscale(1);
+  pointer-events: none;
+}
+.misaligned-pick-banner {
+  margin-top: 14px;
+  margin-bottom: 14px;
+  padding: 16px 20px;
+  border-left: 4px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+.misaligned-pick-copy h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.misaligned-pick-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-body);
+}
+.misaligned-pick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.notif-bell-btn {
+  position: relative;
+}
+.align-reject-card.is-text-only {
+  grid-template-columns: 1fr;
+}
+.notif-pop-footer {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+}
+.notif-pop-footer a {
+  color: var(--nv-green);
+  font-weight: 600;
+}
+.notif-consent-card {
+  max-width: 440px;
+}
+.notif-consent-body {
+  color: var(--ink-body);
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.notif-consent-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+.mvc-content label {
+  display: block;
+  margin-block: 14px;
+  max-width: 420px;
+  color: var(--ink-body);
+}
+.mvc-content input:not([type="checkbox"]),
+.mvc-content select,
+.mvc-content textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--bg-input);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-btn);
+  font: inherit;
+}
+.mvc-content .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mvc-content .checkbox input {
+  accent-color: var(--nv-green);
+}
+.mvc-content a {
+  color: var(--nv-green);
+}
+.mvc-content .table {
+  overflow: auto;
+}
+.mvc-content table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+.mvc-content th,
+.mvc-content td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.mvc-content th {
+  color: var(--muted);
+  font-weight: 500;
+}
+.mvc-content pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 360px;
+}
+[role="alert"] {
+  color: var(--err-text);
+}
+.good,
+[role="status"] {
+  color: var(--nv-green);
+}
+.muted {
+  color: var(--muted);
+}
+.search-form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.chart svg {
+  width: 100%;
+  max-height: 260px;
+  fill: var(--muted);
+}
+.chart-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+.camera-photo {
+  display: block;
+  max-width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+}
+.spark-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 12px;
+  min-height: 84px;
+}
+.auth-modal-backdrop.mvc-auth {
+  position: fixed;
+  display: flex;
+  overflow: auto;
+  padding-block: 36px;
+  align-items: flex-start;
+}
+.mvc-auth .auth-modal-card {
+  margin: auto;
+}
+.mvc-auth .auth-modal-head h1 {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+.mvc-auth .mvc-content {
+  padding: 0;
+}
+.mvc-auth .panel {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+.mvc-auth label {
+  max-width: none;
+}
+.mvc-auth form button[type="submit"],
+.mvc-auth form button:not([type]) {
+  width: 100%;
+  margin: 8px 0;
+}
+.mvc-auth .auth-links {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+/* Auth dialogs and image overlays must not hide feedback. */
+.notyf {
+  z-index: 10000;
+}
+.notyf__toast {
+  font-family: var(--font-sans);
+}
+
+/* O bi KHOA (loi nhiet / sieu am + Camera cung loi): o khoa giua bieu tuong o sac, cac o khac giu nguyen */
+.bay-car-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.bay-lock {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.bay-lock svg {
+  color: #ff4d4f;
+  padding: 6px;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.82);
+  border: 2px solid #ff4d4f;
+  box-shadow: 0 0 10px rgba(255, 77, 79, 0.45);
+  box-sizing: content-box;
+}
+.bay-card.is-locked .bay-car {
+  border-style: solid;
+  border-color: rgba(255, 77, 79, 0.6);
+  opacity: 0.55;
+}
+
+/* Nut tron xoay dua khoi dieu khien ve mac dinh (canh tieu de) */
+.ctrl-title-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctrl-reset {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border, #2e2e2e);
+  background: transparent;
+  color: var(--nv-green, #76b900);
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.15s ease;
+}
+.ctrl-reset:hover:not(:disabled) {
+  background-color: rgba(118, 185, 0, 0.12);
+  transform: rotate(-90deg);
+}
+.ctrl-reset:disabled {
+  color: #555;
+  cursor: not-allowed;
+}
+
+/* Tab Dang nhap / Dang ky la the <a>: can giua chu ca ngang lan doc */
+.auth-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* The Nguon sac tong: cham mau trang thai + nut theo tinh huong */
+.relay-state {
+  gap: 7px;
+  font-family: inherit;
+}
+.relay-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  flex-shrink: 0;
+}
+.relay-state.is-green { color: #76d672; border-color: rgba(118, 214, 114, 0.45); }
+.relay-state.is-grey { color: #b4b4b4; border-color: #3a3a3a; }
+.relay-state.is-grey .relay-dot { box-shadow: none; }
+.relay-state.is-yellow { color: #f2c94c; border-color: rgba(242, 201, 76, 0.45); }
+.relay-state.is-red { color: #ff6b6b; border-color: rgba(255, 107, 107, 0.55); }
+.relay-state.is-red .relay-dot { animation: relay-blink 1s steps(2, start) infinite; }
+.relay-state.is-orange { color: #ff9f43; border-color: rgba(255, 159, 67, 0.5); }
+.relay-state.is-off { color: #777; }
+@keyframes relay-blink { to { visibility: hidden; } }
+.relay-estop.is-full { grid-column: 1 / -1; width: 100%; }
+.relay-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.relay-mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.relay-estop.is-ghost { background: transparent; margin-top: 8px; }
+.relay-steps { display: flex; flex-direction: column; gap: 10px; }
+.relay-wait { display: flex; flex-direction: column; gap: 6px; }
+.relay-wait-text {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #ff9b9b;
+}
+.relay-wait-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #2a2a2a;
+  overflow: hidden;
+}
+.relay-wait-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ff6b6b, #f2c94c, #76b900);
+  transition: width 0.4s ease;
+}
+.relay-step-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.relay-step:disabled { opacity: 0.45; }
+.relay-step.is-done:disabled { opacity: 0.8; color: #76d672; border-color: rgba(118, 214, 114, 0.4); }
+
+/* Trang thai tram theo nguong an toan */
+.kpi-val.is-safety-safe   { color: #34d399; }
+.kpi-val.is-safety-warn   { color: #fbbf24; }
+.kpi-val.is-safety-high   { color: #fb923c; }
+.kpi-val.is-safety-danger { color: #f87171; }
+.kpi-val.is-safety-unknown{ color: var(--muted, #94a3b8); }

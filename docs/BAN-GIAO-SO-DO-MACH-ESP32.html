@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sơ đồ mạch ESP32 · Bàn giao lắp sa bàn</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff; --back: #eef2f4; --ink: #17232d; --muted: #425766;
+      --line: #cbd7dd; --accent: #0f6664; --light: #e9f5f3;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--back); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    main { width: min(100% - 28px, 900px); margin: 28px auto; }
+    header, section { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(16px, 4vw, 32px); margin-bottom: 16px; }
+    header { border-top: 5px solid var(--accent); }
+    h1, h2, h3, h4 { line-height: 1.25; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2.35rem); letter-spacing: -.025em; }
+    h2 { margin: 0 0 12px; font-size: 1.4rem; }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    h4 { margin: 16px 0 6px; font-size: 1rem; }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    .muted { color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 15px; margin-top: 12px; }
+    nav a { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); font-weight: 650; text-underline-offset: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+    .card { padding: 14px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+    .card h3 { color: var(--accent); }
+    .callout { margin-top: 12px; padding: 10px 12px; background: var(--light); border-left: 4px solid var(--accent); border-radius: 6px; }
+    .status { color: #785303; background: #fcf3d9; padding: .12em .45em; border-radius: 5px; font-weight: 650; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .94rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+    thead { background: var(--light); }
+    tbody th { font-weight: 650; }
+    ul, ol { margin: 0; padding-left: 1.35em; }
+    li + li { margin-top: 5px; }
+    .diagram { font: .92rem/1.65 ui-monospace, "DejaVu Sans Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: #f3f7f8; border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin: 8px 0; }
+    .divider { white-space: pre; overflow-x: auto; }
+    code, kbd { font: .93em ui-monospace, "DejaVu Sans Mono", monospace; color: #12475c; background: #edf3f5; padding: .08em .25em; border-radius: 3px; }
+    footer { padding: 0 6px 12px; font-size: .9rem; color: var(--muted); }
+    @media (max-width: 480px) {
+      main { margin: 12px auto; }
+      th, td { padding: 7px 5px; }
+      .diagram { font-size: .83rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sơ đồ mạch ESP32</h1>
+      <p><strong>Bàn giao từ Quang cho Kiên</strong> · Sa bàn bãi đỗ và trạm sạc mô phỏng</p>
+      <p class="muted">Theo mạch bàn dùng <code>BenchParking.ino</code>. Đã thử 3 siêu âm, 4 DS18B20, MQ-135, relay, nhánh LED xanh lá A01, quạt và hai LED xanh dương, còi và servo.</p>
+      <nav aria-label="Các phần trong sơ đồ">
+        <a href="#nguon">Nguồn</a><a href="#esp32">Chân ESP32</a><a href="#cam-bien">Cảm biến</a><a href="#dau-ra">Relay, quạt, còi và servo</a><a href="#thu-lai">Thử sau khi ráp</a>
+      </nav>
+    </header>
+
+    <section id="nguon">
+      <h2>Nguồn và GND chung</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>USB cấp ESP32</h3>
+          <p>Laptop → cổng USB ESP32. Lấy <strong>3V3</strong> từ ESP32 cho 4 DS18B20, VCC của còi và cọc <strong>COM</strong> của relay để cấp nhánh LED xanh lá.</p>
+        </article>
+        <article class="card">
+          <h3>5V ngoài cấp tải</h3>
+          <p>Adapter → bo HCW-P715 → đầu ra <strong>5V</strong>. Nối tới VCC của relay, MQ-135, dây đỏ servo và <strong>VIN</strong> của MOS Module. Quạt lấy nguồn qua V+/V− của MOS.</p>
+        </article>
+        <article class="card">
+          <h3>5V cho siêu âm</h3>
+          <p>VCC của HC-SR04 dùng 5V. Dò dây thật trước khi tháo để biết nhánh đang lấy 5V từ <strong>VIN</strong> của ESP32 hay từ <strong>HCW-P715</strong>, rồi giữ đúng một nguồn cho nhánh này.</p>
+        </article>
+      </div>
+      <p class="callout"><strong>GND nối chung</strong> giữa ESP32, HCW-P715 và các module. Khi dùng USB cấp ESP32 cùng nguồn riêng cho tải, giữ riêng đường dương 5V ngoài và chân VIN ESP32. Rút USB và tắt adapter trước khi đổi dây.</p>
+    </section>
+
+    <section id="esp32">
+      <h2>Bảng chân trên ESP32 thật</h2>
+      <p class="muted">Dò theo chữ in trên bo. Với mạch này, TRIG dùng <strong>D23</strong> và relay dùng <strong>D22</strong>. Sketch mô phỏng Wokwi dùng bảng chân riêng.</p>
+      <table>
+        <colgroup><col style="width:17%"><col style="width:30%"><col style="width:53%"></colgroup>
+        <thead><tr><th scope="col">Chân</th><th scope="col">Cụm</th><th scope="col">Dây nối</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">D23</th><td>5 × HC-SR04</td><td>TRIG chung cho cả 4 ô A01–A04 và cảm biến cổng Barie (#5).</td></tr>
+          <tr><th scope="row">D14</th><td>A01</td><td>ECHO qua bộ chia áp riêng.</td></tr>
+          <tr><th scope="row">D27</th><td>A02</td><td>ECHO qua bộ chia áp riêng.</td></tr>
+          <tr><th scope="row">D26</th><td>A03</td><td>ECHO qua bộ chia áp riêng.</td></tr>
+          <tr><th scope="row">D25 / D35</th><td>Dự phòng siêu âm mở rộng</td><td>Tùy chọn (không bắt buộc lắp — giữ nguyên 3 HC-SR04 đang có tại D14, D27, D26; vùng Cổng &amp; 4 ô do Camera AI đảm nhiệm chính).</td></tr>
+          <tr><th scope="row">D21 / D32</th><td>OLED 1.3&quot; 128×64 (SH1106)</td><td>I²C 4 chân theo thứ tự <strong>VCC - GND - SCL - SDA</strong>: VCC → <strong>3V3</strong> (không có IC ổn áp mặt sau, cấm cấp 5V), GND → GND chung, SCL → D32, SDA → D21.</td></tr>
+          <tr><th scope="row">D15</th><td>4 DS18B20</td><td>Gom bốn dây OUT vào cùng một đường.</td></tr>
+          <tr><th scope="row">D34</th><td>MQ-135</td><td>AO qua bộ chia áp. DO để trống.</td></tr>
+          <tr><th scope="row">D13</th><td>Servo barie</td><td>Dây tín hiệu màu vàng của servo đang dùng.</td></tr>
+          <tr><th scope="row">D22</th><td>Relay tổng</td><td>IN. HIGH đóng COM–NO, LOW ngắt.</td></tr>
+          <tr><th scope="row">D4</th><td>MOS Module</td><td>SIG. HIGH bật quạt và LED xanh dương.</td></tr>
+          <tr><th scope="row">D33</th><td>Còi 3 chân</td><td>I/O. LOW kêu, HIGH tắt.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="cam-bien">
+      <h2>Cách nối cảm biến</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>HC-SR04 từng ô</h3>
+          <ul><li>VCC → 5V, GND → GND chung.</li><li>TRIG → D23 chung.</li><li>ECHO → một bộ chia áp của riêng ô → GPIO theo bảng.</li></ul>
+        </article>
+        <article class="card">
+          <h3>MQ-135</h3>
+          <ul><li>VCC → 5V ngoài, GND → GND chung.</li><li>AO → một bộ chia áp riêng → D34.</li><li>DO để trống. Web hiển thị ADC thô.</li></ul>
+        </article>
+        <article class="card">
+          <h3>DS18B20 loại 3 chân</h3>
+          <ul><li>Bốn chân <strong>+</strong> → 3V3.</li><li>Bốn chân <strong>OUT</strong> → D15 chung.</li><li>Bốn chân <strong>−</strong> → GND chung.</li><li>Giữ mạch kéo lên của bus đang dùng. Nếu cần lắp lại, xác nhận trở kéo lên có sẵn trên module trước.</li></ul>
+        </article>
+      </div>
+      <h4>Một bộ chia áp cho mỗi ECHO và một bộ riêng cho AO</h4>
+      <pre class="diagram divider">ECHO/AO─10kΩ─●──GPIO
+             │
+             └─10kΩ─5,1kΩ─GND</pre>
+      <p class="muted">Chân GPIO nối vào điểm ● giữa hai điện trở 10 kΩ. Giữ riêng các dây ECHO của từng ô. Đọc chữ in trên bo trước khi cắm giắc.</p>
+    </section>
+
+    <section id="dau-ra">
+      <h2>Cách nối relay, LED, quạt, còi và servo</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Relay và LED xanh lá A01</h3>
+          <p>Đầu điều khiển <strong>IN → D22</strong>, <strong>VCC → 5V ngoài</strong>, <strong>GND → GND chung</strong>.</p>
+          <pre class="diagram">3V3 ESP32 → COM relay
+NO → 330 Ω → LED (+)
+LED (−) → chân giữa công tắc
+Một chân ngoài → GND</pre>
+          <p>NC và chân ngoài còn lại của công tắc để trống. A01 đã thử. Mỗi nhánh bổ sung dùng một trở 330 Ω và một công tắc riêng, nối song song từ NO về GND.</p>
+        </article>
+        <article class="card">
+          <h3>MOS Module và quạt 5V</h3>
+          <p>Cọc <strong>VIN → 5V ngoài</strong>, <strong>GND → GND nguồn</strong>. Hàng 3 chân <strong>SIG → D4</strong>, <strong>GND → GND ESP32</strong>, <strong>VCC để trống</strong> theo mạch đã thử.</p>
+          <pre class="diagram">V+ → dây đỏ của quạt
+V− → dây đen của quạt
+V+ → 330 Ω → LED xanh 1 → V−
+V+ → 330 Ω → LED xanh 2 → V−</pre>
+          <p>V− là đường về được MOS đóng/ngắt. Nối hai LED về <strong>V−</strong> để đèn sáng tắt cùng quạt.</p>
+        </article>
+        <article class="card">
+          <h3>Còi và servo barie</h3>
+          <h4>Còi 3 chân</h4>
+          <p>VCC → 3V3, I/O → D33, GND → GND chung.</p>
+          <h4>Servo</h4>
+          <p>Đỏ → 5V ngoài, nâu hoặc đen → GND chung, vàng tín hiệu → D13. Dò theo nhãn nếu thay servo.</p>
+          <p>Chốt hướng mở và đóng sau khi kê thử cần chắn trên sa bàn.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="thu-lai">
+      <h2>Thử lại sau khi đi dây</h2>
+      <ol>
+        <li>Dán nhãn A01–A04 cho từng bó dây. Dò lại GND chung, dây 3V3, đường 5V ngoài và ECHO/AO qua bộ chia áp.</li>
+        <li>Chạy <code>BenchParking.ino</code>, mở Serial Monitor <strong>115200 baud</strong>. Kiểm tra A01–A03 đổi khoảng cách và cả bốn DS18B20 có số đo.</li>
+        <li>Gạt công tắc A01 sang ON. Gửi <kbd>n</kbd> để relay đóng và đèn xanh lá sáng. Gửi <kbd>x</kbd> để giả lập cảnh báo, đèn xanh lá tắt, quạt và còi bật, hai LED xanh dương sáng. Gửi <kbd>r</kbd> để tắt cảnh báo, relay vẫn ngắt.</li>
+        <li>Gửi <kbd>1</kbd>, <kbd>2</kbd>, <kbd>3</kbd> để thử servo. Bài thử đạt khi servo đổi vị trí và Serial tiếp tục in số đo.</li>
+      </ol>
+      <p class="callout"><strong>Phần cần bổ sung.</strong> Gắn HC-SR04 A04 vào nhánh ECHO D25 rồi cập nhật sketch để đọc ô thứ tư. Thử từng nhánh LED còn lại trước khi dán cố định. Camera nối với máy chạy nhận diện và đứng ngoài phần dây GPIO ESP32.</p>
+    </section>
+
+    <footer>Đối chiếu theo sketch BenchParking, KiemTra_4_SieuAm, KiemTra_MQ135 và các lượt thử relay, quạt, còi, servo của nhóm.</footer>
+  </main>
+</body>
+</html>

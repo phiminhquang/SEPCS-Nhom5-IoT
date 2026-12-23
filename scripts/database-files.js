@@ -1,0 +1,17 @@
+export const databaseFiles = [
+  "cloud_hub/supabase_schema.sql",
+  "cloud_hub/supabase_auth_roles.sql",
+  "001_parking.sql",
+  "002_history_and_review.sql",
+  "003_user_alerts.sql",
+  "004_admin_users.sql",
+  "005_measured_sessions.sql",
+  "006_node_jwt_sessions.sql",
+  "007_private_history_reads.sql",
+  "008_device_reconciliation.sql",
+  "009_guest_slot_status.sql",
+  "010_fan_levels_0_80_100.sql",
+  "011_fan_auto_mode.sql",
+  "012_gate_auto_relay_mode.sql",
+  "013_charging_stop_reason_values.sql",
+].map((name) => (name.includes("/") ? name : "database/migrations/" + name));

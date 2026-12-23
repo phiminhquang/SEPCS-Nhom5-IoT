@@ -1,0 +1,4 @@
+.env.local
+alert_snapshots/
+__pycache__/
+*.pyc

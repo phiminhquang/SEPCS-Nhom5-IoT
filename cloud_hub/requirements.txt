@@ -1,0 +1,3 @@
+# SEPCS Cloud Hub yêu cầu Python >= 3.9 (sử dụng thuần thư viện chuẩn cho HTTP, UDP, MQTT/TLS, Supabase REST, SMTP).
+# Chỉ cần cài opencv-python nếu bật SEPCS_CAPTURE_WEBCAM=1 để Hub tự chụp fallback webcam.
+# opencv-python>=4.8.0

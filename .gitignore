@@ -1,0 +1,85 @@
+# Thông tin bí mật cục bộ
+Secrets.h
+.env
+.env.*
+!.env.example
+credentials.*
+cloud_hub/.env.local
+cloud_hub/alert_snapshots/
+camera_vision/config/*.local.json
+firmware/*.local.json
+launcher/logs/
+launcher/webview_data/
+launcher/launcher_config.json
+launcher/build/
+launcher/dist/
+launcher/*.spec
+SEPCS_Control_Center.exe
+
+# Python & AI Vision
+.venv/
+camera_vision/.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+snapshots/
+camera_vision/snapshots/
+*.onnx.bak
+
+# JavaScript / Node
+node_modules/
+dist/
+coverage/
+
+# Arduino / PlatformIO
+.pio/
+build/
+*.bin
+*.elf
+*.hex
+
+# Log & OS / Office temp
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+~$*.docx
+~$*.pptx
+
+node_modules/
+
+# External AI artifacts and private camera configuration
+camera_vision/dataset/*
+# Bộ ảnh đánh giá nhận diện (17 MB) dùng cho báo cáo và tools/eval_recognition.py -> đưa lên GitHub
+!camera_vision/dataset/recognition_eval/
+camera_vision/models/*.onnx
+camera_vision/models/*.pt
+camera_vision/config/*.local.json
+
+playwright-report/
+test-results/
+
+# Log kiểm thử trong output/ là bằng chứng PASS/FAIL của từng đợt sửa -> giữ trên GitHub
+!output/**/*.log
+
+# Cau hinh Claude Code ca nhan (khong day len GitHub)
+.claude/settings.local.json
+
+# Broker MQTT noi bo: file mat khau (bam) khong dua len git
+broker/passwd
+broker/*.log
+
+# 22/12: trang thai nhan dien luu khi chay (Camera AI mo lai dung tam)
+camera_vision/config/last_detection_state.json*
+
+# Mô hình huấn luyện thêm chưa thử nghiệm -> để nháp ở draft/, không đưa lên GitHub
+draft/
+output/2026-12-22_19-08-42_phien_chay_that/huan_luyen_runs/
+output/2026-12-22_19-08-42_phien_chay_that/du_lieu_huan_luyen/
+output/2026-12-22_19-08-42_phien_chay_that/huan_luyen.py
+output/2026-12-22_19-08-42_phien_chay_that/huan_luyen.log
+output/2026-12-22_19-08-42_phien_chay_that/dung_du_lieu_huan_luyen.py
